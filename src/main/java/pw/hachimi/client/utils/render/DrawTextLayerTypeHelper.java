@@ -59,35 +59,20 @@ public class DrawTextLayerTypeHelper {
    }
 
    public void wZ(DrawContext context, String str, float f, float f2, int n) {
-      if (Font.kT().awg()) {
+      if (Font.kT().awg() && FontLoader.fontRenderer != null) {
          FontLoader.fontRenderer.aaR(context.getMatrices(), str, f, f2, n);
       } else {
-         ((TextRenderer)Mc.client.textRenderer)
-            .draw(
-               str,
-               f,
-               f2,
-               xj(n),
-               true,
-               CompatRender.guiMatrix4f(context),
-               net.minecraft.client.MinecraftClient.getInstance().getBufferBuilders().getEntityVertexConsumers(),
-               TextLayerType.SEE_THROUGH,
-               0,
-               15728880
-            );
-         ((TextRenderer)Mc.client.textRenderer)
-            .draw(
-               str,
-               f,
-               f2,
-               xj(n),
-               false,
-               CompatRender.guiMatrix4f(context),
-               net.minecraft.client.MinecraftClient.getInstance().getBufferBuilders().getEntityVertexConsumers(),
-               TextLayerType.SEE_THROUGH,
-               0,
-               15728880
-            );
+         // 1.21.11 GUI uses a deferred GuiRenderState. Drawing text through the
+         // entity vertex consumers here submits it outside that state and it can
+         // be overwritten by GuiRenderer. Submit it through DrawContext instead.
+         context.drawText(
+            Mc.client.textRenderer,
+            str,
+            Math.round(f),
+            Math.round(f2),
+            xj(n),
+            true
+         );
       }
    }
 
