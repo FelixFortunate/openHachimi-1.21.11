@@ -40,14 +40,21 @@ public class DrawTextLayerTypeHelper {
       UnidentifiedUtils8.alt();
       this.vec3dGameRendererHelper.px();
       this.vec3dGameRendererHelper2.px();
-      FontLoader.fontRenderer.aaY();
+      // The custom Font module can be disabled while HUD rendering continues.
+      // In that state FontLoader intentionally clears fontRenderer; vanilla text
+      // rendering remains available through wZ().
+      if (FontLoader.fontRenderer != null) {
+         FontLoader.fontRenderer.aaY();
+      }
    }
 
    public void wY(DrawContext context) {
       this.vec3dGameRendererHelper.pI(context.getMatrices());
       this.vec3dGameRendererHelper2.pI(context.getMatrices());
       net.minecraft.client.MinecraftClient.getInstance().getBufferBuilders().getEntityVertexConsumers().draw();
-      FontLoader.fontRenderer.aba();
+      if (FontLoader.fontRenderer != null) {
+         FontLoader.fontRenderer.aba();
+      }
       UnidentifiedUtils8.b = true;
    }
 
