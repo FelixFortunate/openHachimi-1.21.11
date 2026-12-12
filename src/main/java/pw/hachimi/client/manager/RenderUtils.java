@@ -263,80 +263,17 @@ public class RenderUtils {
                      ColorUtils.iy(n) / 255.0F
                   );
             } else {
-               double d = Font.kT().la();
-               int n2 = (new Color(
-                     (int)(ColorUtils.iv(n) * d), (int)(ColorUtils.iw(n) * d), (int)(ColorUtils.ix(n) * d), ColorUtils.iy(n)
-                  ))
-                  .getRGB();
-               float f3 = Font.kT().kY();
-               int n3 = -1;
-               int n4 = -1;
-
-               do {
-                  context.getMatrices().pushMatrix();
-                  MatrixStack temp = pw.hachimi.client.render.CompatRender.asStack(context.getMatrices());
-                  float temp2 = f3 * -1;
-                  float f4 = f3 * n4;
-                  float f5 = temp2;
-                  temp.translate(f5, f4, 0.0F);
-                  ((TextRenderer)Mc.client.textRenderer)
-                     .draw(
-                        StyleFormattingUtils.Eq(str),
-                        (int)f,
-                        (int)f2,
-                        n2,
-                        false,
-                        CompatRender.guiMatrix4f(context),
-                        net.minecraft.client.MinecraftClient.getInstance().getBufferBuilders().getEntityVertexConsumers(),
-                        TextLayerType.NORMAL,
-                        0,
-                        15728880
-                     );
-                  context.getMatrices().popMatrix();
-               } while (++n4 <= 1);
-
-               while (++n3 <= 1) {
-                  for (int n5 = -1; n5 <= 1; n5++) {
-                     if (n3 != 0 || n5 != 0) {
-                        context.getMatrices().pushMatrix();
-                        MatrixStack matrices = pw.hachimi.client.render.CompatRender.asStack(context.getMatrices());
-                        float f6 = f3 * n3;
-                        float f7 = f3 * n5;
-                        float f8 = f6;
-                        matrices.translate(f8, f7, 0.0F);
-                        ((TextRenderer)Mc.client.textRenderer)
-                           .draw(
-                              StyleFormattingUtils.Eq(str),
-                              (int)f,
-                              (int)f2,
-                              n2,
-                              false,
-                              CompatRender.guiMatrix4f(context),
-                              net.minecraft.client.MinecraftClient.getInstance().getBufferBuilders().getEntityVertexConsumers(),
-                              TextLayerType.NORMAL,
-                              0,
-                              15728880
-                           );
-                        context.getMatrices().popMatrix();
-                     }
-                  }
-               }
-
-               context.getMatrices().pushMatrix();
-               context.getMatrices().translate(0.0F, 0.0F);
-               TextRenderer textRenderer2 = Mc.client.textRenderer;
-               float f9 = (int)f;
-               float f10 = (int)f2;
-               Matrix4f temp3 = CompatRender.guiMatrix4f(context);
-               Immediate temp4 = net.minecraft.client.MinecraftClient.getInstance().getBufferBuilders().getEntityVertexConsumers();
-               TextLayerType textLayerType = TextLayerType.NORMAL;
-               Immediate immediate2 = temp4;
-               Matrix4f matrix4f = temp3;
-               float f11 = f10;
-               float f12 = f9;
-               textRenderer2.draw(str, f12, f11, n, false, matrix4f, (VertexConsumerProvider)immediate2, textLayerType, 0, 15728880);
-               immediate2.draw();
-               context.getMatrices().popMatrix();
+               // In 1.21.11 GUI text is collected into GuiRenderState.
+               // The legacy TextRenderer.draw(..., VertexConsumerProvider) path
+               // bypasses that state and can be discarded by GuiRenderer.
+               // Keep the vanilla fallback in the same deferred GUI pipeline.
+               context.drawTextWithShadow(
+                  Mc.client.textRenderer,
+                  StyleFormattingUtils.Eq(str),
+                  Math.round(f),
+                  Math.round(f2),
+                  n
+               );
             }
             break;
          case 2:
