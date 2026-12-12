@@ -94,6 +94,8 @@ public class DrawScreenScreen extends Screen {
       }
 
       this.KE(context);
+      // Tooltip 内容只属于当前帧，避免鼠标离开模块后残留上一条描述。
+      this.text = null;
       boolean found = false;
       Iterator iterator2 = this.list.iterator();
 
@@ -149,7 +151,16 @@ public class DrawScreenScreen extends Screen {
             int n3 = (int)(60.0 * this.unidentifiedHelper7.qW());
             int n4 = UI.atK().atV(new Color(0, 0, 0, 50 + n3).getRGB());
             BufferVertexBase.vi(context, (double)(mouseX + 10.0F), (double)(mouseY - 8.0F), (double)(n2 + 4.0F), (double)(RenderUtils.acG() + 2.0F), n4);
-            RenderUtils.acE(context, this.text, mouseX + 12.0F, mouseY - 6.0F, ColorUtils.iH(-1, (float)this.unidentifiedHelper7.qW()));
+            // Tooltip 使用 DrawContext 的原生文字提交，避免旧式 FontRenderer / Immediate
+            // 路径在 1.21.11 的延迟 GUI 渲染阶段只画出背景、不显示文字。
+            context.drawText(
+               Mc.client.textRenderer,
+               this.text,
+               (int)(mouseX + 12.0F),
+               (int)(mouseY - 6.0F),
+               ColorUtils.iH(-1, (float)this.unidentifiedHelper7.qW()),
+               true
+            );
          }
       }
 
