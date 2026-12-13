@@ -1,6 +1,5 @@
 package pw.hachimi.client.mixin;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.block.enums.CameraSubmersionType;
 import net.minecraft.client.render.Camera;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,6 +16,9 @@ import pw.hachimi.eventbus.EventBusImpl;
 
 @Mixin(Camera.class)
 public abstract class CameraMixin2 {
+   @Shadow
+   private float lastTickProgress;
+
    @Shadow
    protected abstract void setPos(double var1, double var3, double var5);
 
@@ -44,15 +46,15 @@ public abstract class CameraMixin2 {
    }
 
    @Redirect(method = "update(Lnet/minecraft/world/World;Lnet/minecraft/entity/Entity;ZZF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/Camera;setPos(DDD)V"))
-   private void hookUpdatePosition(Camera camera, double d, double d2, double d3, @Local(argsOnly = true) float tickProgress) {
-      UpdatePositionEvent updatePositionEvent = new UpdatePositionEvent(d, d2, d3, tickProgress);
+   private void hookUpdatePosition(Camera camera, double d, double d2, double d3) {
+      UpdatePositionEvent updatePositionEvent = new UpdatePositionEvent(d, d2, d3, this.lastTickProgress);
       EventBusImpl.INSTANCE.rC(updatePositionEvent);
       this.setPos(updatePositionEvent.Dx(), updatePositionEvent.Dz(), updatePositionEvent.DB());
    }
 
    @Redirect(method = "update(Lnet/minecraft/world/World;Lnet/minecraft/entity/Entity;ZZF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/Camera;setRotation(FF)V"))
-   private void hookUpdateRotation(Camera camera, float f, float f2, @Local(argsOnly = true) float tickProgress) {
-      UpdateRotationEvent updateRotationEvent = new UpdateRotationEvent(f, f2, tickProgress);
+   private void hookUpdateRotation(Camera camera, float f, float f2) {
+      UpdateRotationEvent updateRotationEvent = new UpdateRotationEvent(f, f2, this.lastTickProgress);
       EventBusImpl.INSTANCE.rC(updateRotationEvent);
       this.setRotation(updateRotationEvent.ET(), updateRotationEvent.EV());
    }
