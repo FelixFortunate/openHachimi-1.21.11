@@ -45,17 +45,21 @@ public final class CameraDiagnostic {
 
       Vec3d pos = player.getPos();
       Vec3d lerpedPos = player.getLerpedPos(tickProgress);
+      Vec3d lastRenderPos = player.getLastRenderPos();
       Vec3d cameraPosVec = player.getCameraPosVec(tickProgress);
-      Vec3d finalCameraPos = camera.getPos();
+      Vec3d finalCameraPos = camera.getCameraPos();
 
       DATA.append("FRAME=").append(frameCount)
          .append(" TICK_PROGRESS=").append(tickProgress)
          .append(" PLAYER_POS=").append(pos)
+         .append(" PLAYER_LAST_RENDER_POS=").append(lastRenderPos)
          .append(" PLAYER_LERPED_POS=").append(lerpedPos)
          .append(" PLAYER_CAMERA_POS_VEC=").append(cameraPosVec)
          .append(" CAMERA_FINAL_POS=").append(finalCameraPos)
          .append(" PLAYER_YAW=").append(player.getYaw())
          .append(" PLAYER_PITCH=").append(player.getPitch())
+         .append(" PLAYER_LERPed_YAW=").append(player.getLerpedYaw(tickProgress))
+         .append(" PLAYER_LERPed_PITCH=").append(player.getLerpedPitch(tickProgress))
          .append(" CAMERA_YAW=").append(camera.getYaw())
          .append(" CAMERA_PITCH=").append(camera.getPitch())
          .append('\n');
