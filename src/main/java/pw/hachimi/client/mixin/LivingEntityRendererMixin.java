@@ -78,7 +78,7 @@ public abstract class LivingEntityRendererMixin {
    private float render$headYaw(
       float f, float f2, float f3, Operation<Float> operation, @Local(argsOnly = true) LivingEntity entity
    ) {
-      return entity == Mc.client.player && HitResultWorldHelper.Sq().SN() != NormalHeadOnlyMode.None
+      return entity == Mc.client.player && HitResultWorldHelper.Sq().awg() && HitResultWorldHelper.Sq().SN() != NormalHeadOnlyMode.None
          ? PlayerMathHelperUtils.wK(f)
          : operation.call(f, f2, f3);
    }
@@ -101,7 +101,7 @@ public abstract class LivingEntityRendererMixin {
 
    @Unique
    private static float overrideBodyYaw(LivingEntity entity, float f, Operation<Float> operation, float f2, float f3, float f4) {
-      if (entity == Mc.client.player) {
+      if (entity == Mc.client.player && HitResultWorldHelper.Sq().awg()) {
          if (HitResultWorldHelper.Sq().SN() == NormalHeadOnlyMode.BodyFixed) {
             return PlayerMathHelperUtils.wK(f);
          }
@@ -119,7 +119,7 @@ public abstract class LivingEntityRendererMixin {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getLerpedPitch(F)F")
    )
    private float render$pitch(LivingEntity living, float tickProgress, Operation<Float> operation) {
-      return living == Mc.client.player && HitResultWorldHelper.Sq().SN() != NormalHeadOnlyMode.None
+      return living == Mc.client.player && HitResultWorldHelper.Sq().awg() && HitResultWorldHelper.Sq().SN() != NormalHeadOnlyMode.None
          ? PlayerMathHelperUtils.wL(tickProgress)
          : operation.call(living, tickProgress);
    }
