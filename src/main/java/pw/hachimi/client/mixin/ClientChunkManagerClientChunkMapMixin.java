@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(ClientChunkMap.class)
 public interface ClientChunkManagerClientChunkMapMixin {
    @Accessor("chunks")
-   AtomicReferenceArray getChunks();
+   AtomicReferenceArray getChunksHachimi();
 }
