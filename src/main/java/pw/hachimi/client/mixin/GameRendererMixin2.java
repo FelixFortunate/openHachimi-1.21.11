@@ -99,6 +99,44 @@ public abstract class GameRendererMixin2 {
    @Unique
    private final MatrixStack e = new MatrixStack();
 
+   // Diagnostic: restore the custom 3D render path without touching RenderSystem's global model-view stack.
+   @Inject(
+      method = "renderWorld(Lnet/minecraft/client/render/RenderTickCounter;)V",
+      at = @At(value = "INVOKE_STRING", target = "Lnet/minecraft/util/profiler/Profiler;swap(Ljava/lang/String;)V", args = "ldc=hand"),
+      locals = LocalCapture.CAPTURE_FAILEXCEPTION
+   )
+   private void onRenderWorld(
+      RenderTickCounter renderTickCounter, CallbackInfo callbackInfo, @Local(ordinal = 1) Matrix4f matrix4f, @Local MatrixStack matrices
+   ) {
+      float f = renderTickCounter.getTickProgress(true);
+      if (Mc.client.world != null && Mc.client.player != null) {
+         if (this.g == null) {
+            this.g = new BoxRenderer();
+         }
+
+         Render3DContext render3DContext = Render3DContext.afa(
+            matrices, this.g, f,
+            this.camera.getCameraPos().x, this.camera.getCameraPos().y, this.camera.getCameraPos().z
+         );
+
+         // Intentionally omitted for this test:
+         // RenderSystem.getModelViewStack().pushMatrix()/identity()/mul()/popMatrix().
+         EventBusImpl.INSTANCE.rC(new RenderWorldEvent(matrices, f));
+         if (AntiAliasing.Dj().awg()) {
+            FramebufferFramebuffer.adP(AntiAliasing.Dj().Dk(), () -> {
+               this.g.YF();
+               EventBusImpl.INSTANCE.rB(render3DContext);
+               this.g.YH(matrices);
+            });
+         } else {
+            this.g.YF();
+            EventBusImpl.INSTANCE.rB(render3DContext);
+            this.g.YH(matrices);
+         }
+         EventBusImpl.INSTANCE.rC(new RenderWorldEvent2(this.e, f));
+      }
+   }
+
    @Inject(
       method = "renderWorld(Lnet/minecraft/client/render/RenderTickCounter;)V",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/GameRenderer;renderHand(FZLorg/joml/Matrix4f;)V", shift = Shift.AFTER)
