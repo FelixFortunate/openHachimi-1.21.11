@@ -43,7 +43,7 @@ public final class CameraDiagnostic {
          return;
       }
 
-      Vec3d pos = player.getPos();
+      Vec3d pos = new Vec3d(player.getX(), player.getY(), player.getZ());
       Vec3d lerpedPos = player.getLerpedPos(tickProgress);
       Vec3d lastRenderPos = player.getLastRenderPos();
       Vec3d cameraPosVec = player.getCameraPosVec(tickProgress);
