@@ -157,17 +157,6 @@ public abstract class EntityMixin2 implements UnidentifiedInterface11 {
       }
    }
 
-   @Inject(method = "changeLookDirection(DD)V", at = @At("HEAD"), cancellable = true)
-   private void hookChangeLookDirection(double d2, double d3, CallbackInfo callbackInfo) {
-      if ((Object)this == Mc.client.player) {
-         ChangeLookDirectionEvent changeLookDirectionEvent = new ChangeLookDirectionEvent((Entity)(Object)this, d2, d3);
-         EventBusImpl.INSTANCE.rC(changeLookDirectionEvent);
-         if (changeLookDirectionEvent.aik()) {
-            callbackInfo.cancel();
-         }
-      }
-   }
-
    @Inject(method = "getCameraPosVec(F)Lnet/minecraft/util/math/Vec3d;", at = @At("RETURN"), cancellable = true)
    public void hookCameraPositionVec(float f, CallbackInfoReturnable callbackInfoReturnable) {
       CameraPositionVecEvent cameraPositionVecEvent = new CameraPositionVecEvent((Vec3d)callbackInfoReturnable.getReturnValue(), (Entity)(Object)this, f);
