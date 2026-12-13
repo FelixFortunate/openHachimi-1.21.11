@@ -1,6 +1,7 @@
 package pw.hachimi.client.mixin;
 
 import pw.hachimi.client.render.CompatRender;
+import pw.hachimi.client.diagnostic.CameraDiagnostic;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -76,6 +77,11 @@ import pw.hachimi.satin.ReloadableShaderEffectManager;
 
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin2 {
+   @Inject(method = "renderWorld(Lnet/minecraft/client/render/RenderTickCounter;)V", at = @At("HEAD"))
+   private void hachimi$recordCameraDiagnostic(RenderTickCounter tickCounter, CallbackInfo callbackInfo) {
+      CameraDiagnostic.record(tickCounter.getTickProgress(true), this.client.player, this.camera);
+   }
+
    @Shadow
    @Final
    MinecraftClient client;
