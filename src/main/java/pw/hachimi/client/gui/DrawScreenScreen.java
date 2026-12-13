@@ -150,7 +150,15 @@ public class DrawScreenScreen extends Screen {
             int n2 = RenderUtils.acF(this.text);
             int n3 = (int)(60.0 * this.unidentifiedHelper7.qW());
             int n4 = UI.atK().atV(new Color(0, 0, 0, 50 + n3).getRGB());
-            BufferVertexBase.vi(context, (double)(mouseX + 10.0F), (double)(mouseY - 8.0F), (double)(n2 + 4.0F), (double)(RenderUtils.acG() + 2.0F), n4);
+            // Submit tooltip background through DrawContext too, so it shares
+            // the same deferred GUI ordering as the tooltip text on 1.21.11.
+            context.fill(
+               Math.round(mouseX + 10.0F),
+               Math.round(mouseY - 8.0F),
+               Math.round(mouseX + 10.0F + n2 + 4.0F),
+               Math.round(mouseY - 8.0F + RenderUtils.acG() + 2.0F),
+               n4
+            );
             // Tooltip 使用 DrawContext 的原生文字提交，避免旧式 FontRenderer / Immediate
             // 路径在 1.21.11 的延迟 GUI 渲染阶段只画出背景、不显示文字。
             context.drawText(
