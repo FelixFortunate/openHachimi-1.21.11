@@ -154,18 +154,7 @@ public class CategoryPanel extends RenderHelper2 implements UnidentifiedInterfac
                if (!UI.aum().Qw()) {
                   this.ve(context, vf(this.text), this.j + 5.0F, this.k + 4.0F, n5);
                } else {
-                  // Category icons use a separate icon font. It may not have been
-                  // initialized yet when the Font module is disabled or a preset is
-                  // switched during runtime; never let that suppress the category label.
-                  if (FontLoader.fontRenderer3 != null) {
-                     FontLoader.fontRenderer3.aaS(
-                        context.getMatrices(),
-                        this.moduleCategory.Wk(),
-                        this.j + 4.0F,
-                        this.k + 5.0F,
-                        UI.atK().atV(n5)
-                     );
-                  }
+                  FontLoader.fontRenderer3.aaS(context.getMatrices(), this.moduleCategory.Wk(), this.j + 4.0F, this.k + 5.0F, UI.atK().atV(n5));
                   this.ve(context, vf(this.text), this.j + this.l - RenderUtils.acF(vf(this.text)) - 5.0F, this.k + 4.0F, n5);
                }
 
