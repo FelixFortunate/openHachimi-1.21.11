@@ -19,8 +19,6 @@ import pw.hachimi.client.gui.DrawScreenScreen;
 import pw.hachimi.client.handler.RenderHandler;
 import pw.hachimi.client.manager.RenderUtils;
 import pw.hachimi.client.module.client.UI;
-import pw.hachimi.client.module.client.Font;
-import pw.hachimi.client.utils.render.FontLoader;
 import pw.hachimi.client.utils.render.UnidentifiedHelper15;
 
 public abstract class BufferVertexBase implements RenderHandler {
@@ -34,10 +32,8 @@ public abstract class BufferVertexBase implements RenderHandler {
    public abstract void aeU(DrawContext var1, int var2, int var3);
 
    public void ve(DrawContext context, String str, float f, float f2, int n) {
-      // Keep every ClickGUI label on the shared renderer path. RenderUtils.acE
-      // selects the custom font when enabled and the vanilla DrawContext path
-      // otherwise, while preserving the configured shadow/formatting mode.
-      RenderUtils.acE(context, str, f, f2, UI.atK().atV(n));
+      n = UI.atK().atV(n);
+      RenderUtils.acE(context, str, f, f2, n);
    }
 
    public static String vf(String str) {
