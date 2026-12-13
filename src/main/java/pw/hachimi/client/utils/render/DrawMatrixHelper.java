@@ -185,8 +185,8 @@ public class DrawMatrixHelper extends ColorBase {
             context.drawText(
                Mc.client.textRenderer,
                "a",
-               Math.round(f2 + this.l - 11.5),
-               Math.round(f3 + UI.atK().atU()),
+               (int)Math.round(f2 + this.l - 11.5),
+               (int)Math.round(f3 + UI.atK().atU()),
                bindColor,
                true
             );
