@@ -69,6 +69,11 @@ public abstract class EntityMixin2 implements UnidentifiedInterface11 {
    @Shadow
    public abstract float getPitch();
 
+   // Keep the inherited handler signature for LivingEntityMixin; the updateVelocity injection is disabled for this diagnostic build.
+   public float onTravelRotation(float f) {
+      return f;
+   }
+
    @Shadow
    public abstract Box getBoundingBox();
 
