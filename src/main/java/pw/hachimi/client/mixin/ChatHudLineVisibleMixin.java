@@ -20,6 +20,12 @@ public class ChatHudLineVisibleMixin implements UnidentifiedInterface6 {
 
    @Inject(method = "<init>", at = @At("RETURN"))
    private void hookInit(int n, OrderedText orderedText, MessageIndicator messageIndicator, boolean flag, CallbackInfo callbackInfo) {
+      // Baritone can emit chat messages while MinecraftClient is still constructing.
+      // Mc.client is assigned later by Hachimi bootstrap, so skip this cosmetic event during early startup.
+      if (Mc.client == null) {
+         return;
+      }
+
       InitEvent initEvent = new InitEvent((Visible)(Object)this, -Mc.client.textRenderer.getWidth(orderedText));
       EventBusImpl.INSTANCE.rC(initEvent);
    }
