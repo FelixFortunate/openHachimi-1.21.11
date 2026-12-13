@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, debug/movement-camera-stutter ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
       - name: Upload built JARs
         uses: actions/upload-artifact@v4
         with:
-          name: openhachimi-build
+          name: openhachimi-debug-movement-camera-stutter
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
