@@ -125,19 +125,6 @@ public abstract class EntityMixin2 implements UnidentifiedInterface11 {
       return getVelocityMultiplierEvent.aik() ? Blocks.DIRT : (Block)operation.call(new Object[]{state});
    }
 
-   @ModifyExpressionValue(method = "updateVelocity(FLnet/minecraft/util/math/Vec3d;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;getYaw()F"))
-   public float onTravelRotation(float f) {
-      if ((Object)this == Mc.client.player) {
-         TravelRotationEvent travelRotationEvent = new TravelRotationEvent(this.getYaw(), this.getPitch());
-         EventBusImpl.INSTANCE.rC(travelRotationEvent);
-         if (travelRotationEvent.aik()) {
-            return travelRotationEvent.a;
-         }
-      }
-
-      return f;
-   }
-
    @Inject(method = "pushAwayFrom(Lnet/minecraft/entity/Entity;)V", at = @At("HEAD"), cancellable = true)
    private void hookPushAwayFrom(Entity entity2, CallbackInfo callbackInfo) {
       PushAwayFromEvent pushAwayFromEvent = new PushAwayFromEvent((Entity)(Object)this, entity2);
