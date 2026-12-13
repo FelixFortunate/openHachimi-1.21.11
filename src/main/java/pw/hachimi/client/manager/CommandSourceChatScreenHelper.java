@@ -15,6 +15,7 @@ import pw.hachimi.client.Mc;
 import pw.hachimi.client.command.BindCommand;
 import pw.hachimi.client.command.BindsCommand;
 import pw.hachimi.client.command.ClientCommand;
+import pw.hachimi.client.command.CameraDiagnosticCommand;
 import pw.hachimi.client.command.ConfigCommand;
 import pw.hachimi.client.command.ConnectCommand;
 import pw.hachimi.client.command.CoordsCommand;
@@ -82,6 +83,7 @@ public class CommandSourceChatScreenHelper {
          new EnableCommand(),
          new DrawnCommand(),
          new DebugCommand(),
+         new CameraDiagnosticCommand(),
          new CustomFontCommand(),
          new FriendCommand(),
          new HClipCommand(),
