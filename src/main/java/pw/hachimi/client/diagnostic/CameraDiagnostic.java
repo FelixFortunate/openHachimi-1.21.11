@@ -14,7 +14,7 @@ import pw.hachimi.client.Mc;
 
 public final class CameraDiagnostic {
    private static final int MAX_FRAMES = 900;
-   private static final DateTimeFormatter FILE_TIME = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+   private static final DateTimeFormatter FILE_TIME = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss-SSS");
    private static final StringBuilder DATA = new StringBuilder(196608);
    private static boolean recording;
    private static int frameCount;
@@ -58,8 +58,8 @@ public final class CameraDiagnostic {
          .append(" CAMERA_FINAL_POS=").append(finalCameraPos)
          .append(" PLAYER_YAW=").append(player.getYaw())
          .append(" PLAYER_PITCH=").append(player.getPitch())
-         .append(" PLAYER_LERPed_YAW=").append(player.getLerpedYaw(tickProgress))
-         .append(" PLAYER_LERPed_PITCH=").append(player.getLerpedPitch(tickProgress))
+         .append(" PLAYER_LERPED_YAW=").append(player.getLerpedYaw(tickProgress))
+         .append(" PLAYER_LERPED_PITCH=").append(player.getLerpedPitch(tickProgress))
          .append(" CAMERA_YAW=").append(camera.getYaw())
          .append(" CAMERA_PITCH=").append(camera.getPitch())
          .append('\n');
