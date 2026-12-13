@@ -101,67 +101,6 @@ public abstract class GameRendererMixin2 {
 
    @Inject(
       method = "renderWorld(Lnet/minecraft/client/render/RenderTickCounter;)V",
-      at = @At(value = "INVOKE_STRING", target = "Lnet/minecraft/util/profiler/Profiler;swap(Ljava/lang/String;)V", args = "ldc=hand"),
-      locals = LocalCapture.CAPTURE_FAILEXCEPTION
-   )
-   private void onRenderWorld(
-      RenderTickCounter renderTickCounter, CallbackInfo callbackInfo, @Local(ordinal = 1) Matrix4f matrix4f, @Local MatrixStack matrices
-   ) {
-      // 1.21.11: renderWorld 里 ordinal=1 的 float 是 FOV 之类的局部变量，不是 tick delta。
-      // 自绘动画（SpeedMine 进度收缩、ESP 插值）必须用真实 tickProgress，否则进度会一直为 0。
-      float f = renderTickCounter.getTickProgress(true);
-      if (Mc.client.world != null && Mc.client.player != null) {
-         if (this.g == null) {
-            this.g = new BoxRenderer();
-         }
-
-         Render3DContext render3DContext = Render3DContext.afa(matrices, this.g, f, this.camera.getCameraPos().x, this.camera.getCameraPos().y, this.camera.getCameraPos().z);
-         // 1.21.11: renderWorld 里的 matrix4f(ordinal 1) 是投影矩阵，不是模型视图矩阵。
-         // 自绘模块的顶点约定是「X/Z 减去相机、Y 保持世界坐标」，因此模型视图 =
-         // 相机旋转的共轭 × 平移(0, -camY, 0)。直接乘 matrix4f 会把投影矩阵塞进模型视图，
-         // 导致 Chams / SpeedMine 等自绘内容整体偏移。
-         org.joml.Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();
-         modelViewStack.pushMatrix();
-         String hachimiMvMode = System.getProperty("hachimi.debug.mv", "new");
-         if ("old".equals(hachimiMvMode)) {
-            // 旧行为（1.21.1 照搬）：把当时捕获的矩阵直接乘进去。仅用于对比调试。
-            modelViewStack.mul(matrix4f);
-         } else if ("identity".equals(hachimiMvMode)) {
-            // 调试：不做任何模型视图变换（顶点 X/Z 已减相机、Y 为世界坐标）
-            modelViewStack.identity();
-         } else if ("rot".equals(hachimiMvMode)) {
-            // 调试：只做相机旋转，不做 Y 平移
-            modelViewStack.identity();
-            modelViewStack.mul(new org.joml.Matrix4f().rotation(this.camera.getRotation().conjugate(new org.joml.Quaternionf())));
-         } else {
-            // 顶点在 BoxRenderer / Vec3dGameRendererHelper 的 drawThroughPipeline 里已经自己
-            // 减过 cameraY，这里绝不能再平移 Y，否则 SpeedMine 的框会整体沉到屏幕外。
-            // 模型视图只放相机旋转（与 vanilla 的 matrix4f2 = rotation(conjugate(camera)) 一致）。
-            modelViewStack.identity();
-            modelViewStack.mul(new org.joml.Matrix4f().rotation(this.camera.getRotation().conjugate(new org.joml.Quaternionf())));
-         }
-         CompatRender.applyModelViewMatrix();
-         EventBusImpl.INSTANCE.rC(new RenderWorldEvent(matrices, f));
-         if (AntiAliasing.Dj().awg()) {
-            FramebufferFramebuffer.adP(AntiAliasing.Dj().Dk(), () -> {
-               this.g.YF();
-               EventBusImpl.INSTANCE.rB(render3DContext);
-               this.g.YH(matrices);
-            });
-         } else {
-            this.g.YF();
-            EventBusImpl.INSTANCE.rB(render3DContext);
-            this.g.YH(matrices);
-         }
-
-         EventBusImpl.INSTANCE.rC(new RenderWorldEvent2(this.e, f));
-         RenderSystem.getModelViewStack().popMatrix();
-         CompatRender.applyModelViewMatrix();
-      }
-   }
-
-   @Inject(
-      method = "renderWorld(Lnet/minecraft/client/render/RenderTickCounter;)V",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/GameRenderer;renderHand(FZLorg/joml/Matrix4f;)V", shift = Shift.AFTER)
    )
    public void hookRenderWorld$2(
