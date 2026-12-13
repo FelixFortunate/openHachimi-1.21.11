@@ -32,6 +32,7 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.Vec2f;
 import net.minecraft.util.math.BlockPos.Mutable;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
@@ -241,7 +242,17 @@ public abstract class GameRendererMixin2 {
    private void hookBobView(MatrixStack matrices, float f, CallbackInfo callbackInfo) {
       BobViewEvent bobViewEvent = new BobViewEvent(matrices, f);
       EventBusImpl.INSTANCE.rC(bobViewEvent);
-      if (bobViewEvent.aik()) {
+      boolean movingAndTurning = false;
+      if (this.client.player != null) {
+         Vec2f movementInput = this.client.player.input.getMovementInput();
+         movingAndTurning = (movementInput.x != 0.0F || movementInput.y != 0.0F)
+            && (
+               Math.abs(MathHelper.wrapDegrees(this.client.player.getYaw() - this.client.player.getLerpedYaw(0.0F))) > 0.01F
+                  || Math.abs(this.client.player.getPitch() - this.client.player.getLerpedPitch(0.0F)) > 0.01F
+            );
+      }
+
+      if (bobViewEvent.aik() || movingAndTurning) {
          callbackInfo.cancel();
          matrices.translate(0.0F, bobViewEvent.JY(), 0.0F);
       }
