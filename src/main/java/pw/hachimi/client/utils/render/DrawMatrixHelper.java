@@ -6,7 +6,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.client.gui.DrawContext;
-import pw.hachimi.client.Mc;
 import net.minecraft.client.util.math.MatrixStack;
 import pw.hachimi.client.gui.CategoryPanel;
 import pw.hachimi.client.gui.DrawScreenScreen;
@@ -172,25 +171,7 @@ public class DrawMatrixHelper extends ColorBase {
       double d4 = this.unidentifiedHelper7.qW();
       if (DrawScreenScreen.j && this.moduleBase instanceof ClientModule) {
          int n6 = ((ClientModule)this.moduleBase).WS() ? -8355712 : n3;
-         int bindColor = ColorUtils.iG(n6, 255);
-         if (FontLoader.fontRenderer3 != null) {
-            FontLoader.fontRenderer3.aaR(
-               context.getMatrices(),
-               "a",
-               f2 + this.l - 11.5,
-               f3 + UI.atK().atU(),
-               bindColor
-            );
-         } else {
-            context.drawText(
-               Mc.client.textRenderer,
-               "a",
-               (int)Math.round(f2 + this.l - 11.5),
-               (int)Math.round(f3 + UI.atK().atU()),
-               bindColor,
-               true
-            );
-         }
+         FontLoader.fontRenderer3.aaR(context.getMatrices(), "a", f2 + this.l - 11.5, f3 + UI.atK().atU(), ColorUtils.iG(n6, 255));
       }
 
       if (UI.atK().aug()) {
