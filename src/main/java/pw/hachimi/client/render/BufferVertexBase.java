@@ -19,6 +19,8 @@ import pw.hachimi.client.gui.DrawScreenScreen;
 import pw.hachimi.client.handler.RenderHandler;
 import pw.hachimi.client.manager.RenderUtils;
 import pw.hachimi.client.module.client.UI;
+import pw.hachimi.client.module.client.Font;
+import pw.hachimi.client.utils.render.FontLoader;
 import pw.hachimi.client.utils.render.UnidentifiedHelper15;
 
 public abstract class BufferVertexBase implements RenderHandler {
@@ -33,7 +35,13 @@ public abstract class BufferVertexBase implements RenderHandler {
 
    public void ve(DrawContext context, String str, float f, float f2, int n) {
       n = UI.atK().atV(n);
-      RenderUtils.acE(context, str, f, f2, n);
+      // ClickGUI labels must stay in the deferred GUI text pipeline when the
+      // custom Font module is disabled; do not route them through legacy font buffers.
+      if (Font.kT().awg() && FontLoader.fontRenderer != null) {
+         RenderUtils.acE(context, str, f, f2, n);
+      } else {
+         context.drawText(MinecraftClient.getInstance().textRenderer, str, Math.round(f), Math.round(f2), n, true);
+      }
    }
 
    public static String vf(String str) {
