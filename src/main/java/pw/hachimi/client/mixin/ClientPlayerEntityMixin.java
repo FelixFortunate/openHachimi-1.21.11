@@ -40,7 +40,6 @@ import pw.hachimi.client.event.movement.MoveEvent;
 import pw.hachimi.client.event.movement.PushOutOfBlocksEvent;
 import pw.hachimi.client.event.movement.SetSprintingEvent;
 import pw.hachimi.client.event.movement.TickMovementPostEvent;
-import pw.hachimi.client.event.movement.TravelRotationEvent;
 import pw.hachimi.client.event.network.SendMovementPacketsEvent;
 import pw.hachimi.client.event.network.SendMovementPacketsTailEvent;
 import pw.hachimi.client.event.player.SetCurrentHandEvent;
@@ -100,18 +99,6 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
       EventBusImpl.INSTANCE.rC(sendMovementPacketsTailEvent);
    }
 
-   @ModifyExpressionValue(method = "hasCollidedSoftly(Lnet/minecraft/util/math/Vec3d;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerEntity;getYaw()F"))
-   public float hasCollidedSoftly$getYaw(float f) {
-      if ((Object)this == Mc.client.player) {
-         TravelRotationEvent travelRotationEvent = new TravelRotationEvent(this.getYaw(), this.getPitch());
-         EventBusImpl.INSTANCE.rC(travelRotationEvent);
-         if (travelRotationEvent.aik()) {
-            return travelRotationEvent.a;
-         }
-      }
-
-      return f;
-   }
 
    @Inject(method = "sendMovementPackets()V", at = @At("HEAD"), cancellable = true)
    private void hookSendMovementPackets(CallbackInfo callbackInfo) {
