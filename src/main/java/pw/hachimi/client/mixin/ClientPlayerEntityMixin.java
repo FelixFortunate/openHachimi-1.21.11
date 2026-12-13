@@ -215,19 +215,6 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
       EventBusImpl.INSTANCE.rC(tickMovementPostEvent);
    }
 
-   @Inject(method = "move(Lnet/minecraft/entity/MovementType;Lnet/minecraft/util/math/Vec3d;)V", at = @At("HEAD"), cancellable = true)
-   private void hookMove(MovementType movementType, Vec3d vec, CallbackInfo callbackInfo) {
-      MoveEvent moveEvent = new MoveEvent(movementType, vec);
-      EventBusImpl.INSTANCE.rC(moveEvent);
-      if (moveEvent.aik()) {
-         callbackInfo.cancel();
-         double d = this.getX();
-         double d2 = this.getZ();
-         super.move(movementType, moveEvent.yk());
-         this.autoJump((float)(this.getX() - d), (float)(this.getZ() - d2));
-      }
-   }
-
    @Inject(method = "pushOutOfBlocks(DD)V", at = @At("HEAD"), cancellable = true)
    private void onPushOutOfBlocks(double d, double d2, CallbackInfo callbackInfo) {
       PushOutOfBlocksEvent pushOutOfBlocksEvent = new PushOutOfBlocksEvent();
