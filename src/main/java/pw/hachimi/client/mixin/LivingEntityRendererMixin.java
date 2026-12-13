@@ -40,17 +40,6 @@ public abstract class LivingEntityRendererMixin {
    public List features;
    @Shadow
    protected EntityModel model;
-   @Unique
-   LivingEntity u;
-
-   @Inject(
-      method = "updateRenderState(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;F)V",
-      at = @At("HEAD")
-   )
-   private void captureEntity(LivingEntity living, LivingEntityRenderState state, float tickProgress, CallbackInfo callbackInfo) {
-      this.u = living;
-   }
-
    @Inject(
       method = "render(Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V",
       at = @At("HEAD"),
@@ -86,8 +75,10 @@ public abstract class LivingEntityRendererMixin {
       method = "updateRenderState(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;F)V",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/MathHelper;lerpAngleDegrees(FFF)F", ordinal = 0)
    )
-   private float render$headYaw(float f, float f2, float f3, Operation<Float> operation) {
-      return this.u == Mc.client.player && HitResultWorldHelper.Sq().SN() != NormalHeadOnlyMode.None
+   private float render$headYaw(
+      float f, float f2, float f3, Operation<Float> operation, @Local(argsOnly = true) LivingEntity entity
+   ) {
+      return entity == Mc.client.player && HitResultWorldHelper.Sq().SN() != NormalHeadOnlyMode.None
          ? PlayerMathHelperUtils.wK(f)
          : operation.call(f, f2, f3);
    }
@@ -128,7 +119,7 @@ public abstract class LivingEntityRendererMixin {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getLerpedPitch(F)F")
    )
    private float render$pitch(LivingEntity living, float tickProgress, Operation<Float> operation) {
-      return this.u == Mc.client.player && HitResultWorldHelper.Sq().SN() != NormalHeadOnlyMode.None
+      return living == Mc.client.player && HitResultWorldHelper.Sq().SN() != NormalHeadOnlyMode.None
          ? PlayerMathHelperUtils.wL(tickProgress)
          : operation.call(living, tickProgress);
    }
