@@ -38,19 +38,6 @@ public abstract class PlayerEntityMixin extends LivingEntity {
    @Shadow
    public abstract void travel(Vec3d movementInput);
 
-   @ModifyExpressionValue(method = "travel(Lnet/minecraft/util/math/Vec3d;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;getRotationVector()Lnet/minecraft/util/math/Vec3d;"))
-   public Vec3d onTravelRotation(Vec3d vec) {
-      if ((Object)this == Mc.client.player) {
-         TravelRotationEvent travelRotationEvent = new TravelRotationEvent(this.getYaw(), this.getPitch());
-         EventBusImpl.INSTANCE.rC(travelRotationEvent);
-         if (travelRotationEvent.aik()) {
-            return travelRotationEvent.KW();
-         }
-      }
-
-      return vec;
-   }
-
    @Inject(method = "travel(Lnet/minecraft/util/math/Vec3d;)V", at = @At("HEAD"), cancellable = true)
    private void hookTravelHead(Vec3d vec, CallbackInfo callbackInfo) {
       TravelHeadEvent travelHeadEvent = new TravelHeadEvent(vec);
