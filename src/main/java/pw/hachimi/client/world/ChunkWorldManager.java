@@ -26,8 +26,8 @@ public class ChunkWorldManager implements Iterator {
       Chunk chunk2 = this.chunk;
       this.chunk = null;
 
-      while (this.c < this.clientChunkManagerClientChunkMapMixin.getChunks().length()) {
-         AtomicReferenceArray temp = this.clientChunkManagerClientChunkMapMixin.getChunks();
+      while (this.c < this.clientChunkManagerClientChunkMapMixin.getChunksHachimi().length()) {
+         AtomicReferenceArray temp = this.clientChunkManagerClientChunkMapMixin.getChunksHachimi();
          int n = this.c++;
          this.chunk = (Chunk)temp.get(n);
          if (this.chunk != null && (!this.b || this.avc(this.chunk))) {
