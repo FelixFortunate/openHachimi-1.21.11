@@ -45,7 +45,7 @@ public class PlayerEntityRendererMixin {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/PlayerLikeEntity;getRotationVec(F)Lnet/minecraft/util/math/Vec3d;")
    )
    private Vec3d hookSetupTransforms(PlayerLikeEntity player, float f, Operation<Vec3d> operation) {
-      return Mc.client.player == player && HitResultWorldHelper.Sq().SN() != NormalHeadOnlyMode.None
+      return Mc.client.player == player && HitResultWorldHelper.Sq().awg() && HitResultWorldHelper.Sq().SN() != NormalHeadOnlyMode.None
          ? RotationUtils.nS(
             EntityBoxUtils.BB(PlayerMathHelperUtils.wP(), PlayerMathHelperUtils.wM(), f),
             EntityBoxUtils.BB(PlayerMathHelperUtils.wQ(), PlayerMathHelperUtils.wN(), f)
