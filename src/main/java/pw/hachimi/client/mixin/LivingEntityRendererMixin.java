@@ -25,6 +25,7 @@ import pw.hachimi.client.event.render.RenderPreEvent;
 import pw.hachimi.client.event.render.Render_isInvisibleToEvent;
 import pw.hachimi.client.model.render.NormalHeadOnlyMode;
 import pw.hachimi.client.module.HitResultWorldHelper;
+import pw.hachimi.client.render.RenderStateRegistry;
 import pw.hachimi.client.utils.player.PlayerMathHelperUtils;
 import pw.hachimi.eventbus.EventBusImpl;
 
@@ -58,13 +59,14 @@ public abstract class LivingEntityRendererMixin {
    public void onRenderPre(
       LivingEntityRenderState state, MatrixStack matrices, OrderedRenderCommandQueue queue, CameraRenderState cameraState, CallbackInfo callbackInfo
    ) {
-      if (this.u == null) {
+      LivingEntity entity = (LivingEntity)RenderStateRegistry.getEntity(state);
+      if (entity == null) {
          return;
       }
 
       RenderPreEvent renderPreEvent = new RenderPreEvent(
          (LivingEntityRenderer)(Object)this,
-         this.u,
+         entity,
          state.bodyYaw,
          state.relativeHeadYaw,
          matrices,
