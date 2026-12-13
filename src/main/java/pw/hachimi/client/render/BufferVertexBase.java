@@ -34,14 +34,10 @@ public abstract class BufferVertexBase implements RenderHandler {
    public abstract void aeU(DrawContext var1, int var2, int var3);
 
    public void ve(DrawContext context, String str, float f, float f2, int n) {
-      n = UI.atK().atV(n);
-      // ClickGUI labels must stay in the deferred GUI text pipeline when the
-      // custom Font module is disabled; do not route them through legacy font buffers.
-      if (Font.kT().awg() && FontLoader.fontRenderer != null) {
-         RenderUtils.acE(context, str, f, f2, n);
-      } else {
-         context.drawText(MinecraftClient.getInstance().textRenderer, str, Math.round(f), Math.round(f2), n, true);
-      }
+      // Keep every ClickGUI label on the shared renderer path. RenderUtils.acE
+      // selects the custom font when enabled and the vanilla DrawContext path
+      // otherwise, while preserving the configured shadow/formatting mode.
+      RenderUtils.acE(context, str, f, f2, UI.atK().atV(n));
    }
 
    public static String vf(String str) {
