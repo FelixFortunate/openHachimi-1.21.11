@@ -117,7 +117,8 @@
     "DownloadingTerrainScreenMixin",
     "GlyphMixin",
     "BiomeEffectsMixin",
-    "HeldItemViewModelMixin"
+    "HeldItemViewModelMixin",
+    "SignBlockEntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
