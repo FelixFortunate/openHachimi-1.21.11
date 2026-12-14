@@ -6,7 +6,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.util.math.MatrixStack;
 import pw.hachimi.client.gui.CategoryPanel;
 import pw.hachimi.client.gui.DrawScreenScreen;
 import pw.hachimi.client.manager.Managers;
@@ -151,14 +150,15 @@ public class DrawMatrixHelper extends ColorBase {
 
             int n4 = this.colorHelper2.arQ(color2, 150L, Easing.QUINT_OUT).getRGB();
             context.getMatrices().pushMatrix();
-            MatrixStack matrices = pw.hachimi.client.render.CompatRender.asStack(context.getMatrices());
             double temp2 = 0.0;
             DecimalFormat temp3 = ModuleBase.bo;
             double temp4 = flag ? 1.0 : 0.0;
             Easing easing = Easing.QUAD_OUT;
             double d2 = -1.0 * this.unidentifiedHelper9.MH(temp4, 50L, easing);
             double d3 = Double.parseDouble(temp3.format(d2));
-            matrices.translate(0.0, d3, 0.0);
+            // 1.21.11 DrawContext text is queued from its Matrix3x2fStack.
+            // Apply the animation offset to that same stack instead of a detached MatrixStack copy.
+            context.getMatrices().translate(0.0F, (float)d3);
             this.ve(context, vf(this.moduleBase.OO()), f2 + 3.0F, f3 + UI.atK().atU(), n4);
             context.getMatrices().popMatrix();
             break label131;
