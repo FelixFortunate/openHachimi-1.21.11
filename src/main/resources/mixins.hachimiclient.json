@@ -113,7 +113,9 @@
     "ScreenPanoramaMixin",
     "InactivityFpsLimiterMixin",
     "GuiRendererMixin",
-    "HudRenderPhaseMixin"
+    "HudRenderPhaseMixin",
+    "DownloadingTerrainScreenMixin",
+    "GlyphMixin"
   ],
   "injectors": {
     "defaultRequire": 1

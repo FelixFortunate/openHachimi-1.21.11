@@ -56,6 +56,14 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
    @Shadow
    private double lastYClient;
    @Shadow
+   private double lastXClient;
+   @Shadow
+   private double lastZClient;
+   @Shadow
+   private float lastYawClient;
+   @Shadow
+   private float lastPitchClient;
+   @Shadow
    public Input input;
    @Shadow
    public int ticksSinceLastPositionPacketSent;
@@ -150,11 +158,11 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
          }
 
          if (this.isCamera()) {
-            double d4 = d - this.lastX;
+            double d4 = d - this.lastXClient;
             double d5 = d2 - this.lastYClient;
-            double d6 = d3 - this.lastZ;
-            double d7 = f - this.lastYaw;
-            double d8 = f2 - this.lastPitch;
+            double d6 = d3 - this.lastZClient;
+            double d7 = f - this.lastYawClient;
+            double d8 = f2 - this.lastPitchClient;
             this.ticksSinceLastPositionPacketSent++;
             boolean flag3 = MathHelper.squaredMagnitude(d4, d5, d6) > MathHelper.square(2.0E-4) || this.ticksSinceLastPositionPacketSent >= 20 || unidentifiedHelper20.arc();
             boolean flag4 = d7 != 0.0 || d8 != 0.0 || unidentifiedHelper20.ara();
@@ -173,15 +181,15 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
             }
 
             if (flag3) {
-               this.lastX = d;
+               this.lastXClient = d;
                this.lastYClient = d2;
-               this.lastZ = d3;
+               this.lastZClient = d3;
                this.ticksSinceLastPositionPacketSent = 0;
             }
 
             if (flag4) {
-               this.lastYaw = f;
-               this.lastPitch = f2;
+               this.lastYawClient = f;
+               this.lastPitchClient = f2;
             }
 
             this.lastOnGround = flag;
