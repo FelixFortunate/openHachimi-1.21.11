@@ -119,7 +119,8 @@
     "BiomeEffectsMixin",
     "HeldItemViewModelMixin",
     "SignBlockEntityRendererMixin",
-    "WorldBorderRenderingMixin"
+    "WorldBorderRenderingMixin",
+    "DebugHudMixin"
   ],
   "injectors": {
     "defaultRequire": 1
