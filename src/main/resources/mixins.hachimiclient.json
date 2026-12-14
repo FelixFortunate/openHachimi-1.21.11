@@ -115,7 +115,8 @@
     "GuiRendererMixin",
     "HudRenderPhaseMixin",
     "DownloadingTerrainScreenMixin",
-    "GlyphMixin"
+    "GlyphMixin",
+    "HeldItemRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
