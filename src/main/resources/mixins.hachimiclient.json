@@ -116,7 +116,8 @@
     "HudRenderPhaseMixin",
     "DownloadingTerrainScreenMixin",
     "GlyphMixin",
-    "BiomeEffectsMixin"
+    "BiomeEffectsMixin",
+    "HeldItemViewModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
