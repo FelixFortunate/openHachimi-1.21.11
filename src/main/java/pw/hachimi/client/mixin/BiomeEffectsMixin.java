@@ -1,6 +1,7 @@
 package pw.hachimi.client.mixin;
 
 import java.util.Optional;
+import net.minecraft.world.attribute.AmbientParticle;
 import net.minecraft.world.biome.BiomeEffects;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -28,7 +29,8 @@ public class BiomeEffectsMixin {
       EventBusImpl.INSTANCE.rC(getParticleConfigEvent);
       if (getParticleConfigEvent.aik()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(Optional.empty());
+         AmbientParticle ambientParticle = getParticleConfigEvent.getAmbientParticle();
+         callbackInfoReturnable.setReturnValue(Optional.ofNullable(ambientParticle));
       }
    }
 }
