@@ -118,7 +118,8 @@
     "GlyphMixin",
     "BiomeEffectsMixin",
     "HeldItemViewModelMixin",
-    "SignBlockEntityRendererMixin"
+    "SignBlockEntityRendererMixin",
+    "WorldBorderRenderingMixin"
   ],
   "injectors": {
     "defaultRequire": 1
