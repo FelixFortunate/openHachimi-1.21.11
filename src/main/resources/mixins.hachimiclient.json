@@ -115,7 +115,8 @@
     "GuiRendererMixin",
     "HudRenderPhaseMixin",
     "DownloadingTerrainScreenMixin",
-    "GlyphMixin"
+    "GlyphMixin",
+    "BiomeEffectsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
