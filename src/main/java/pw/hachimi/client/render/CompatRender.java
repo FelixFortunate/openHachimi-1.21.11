@@ -226,9 +226,11 @@ public final class CompatRender {
 
    /** 由 DrawContext 构造钩子每帧写入，GUI 元素提交需要它。 */
    public static void setContext(net.minecraft.client.gui.DrawContext context) {
+      if (currentContext != null && currentContext != context && batchSize > 0) {
+         flushGuiBatch(currentContext);
+      }
       currentContext = context;
       guiPhase = false;
-      batchSize = 0;
    }
 
    /** HUD 渲染阶段（InGameHud.render 到 GuiRenderer.render 之间），此阶段的即时绘制也要走 GuiRenderState。 */
