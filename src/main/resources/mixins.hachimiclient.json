@@ -123,7 +123,8 @@
     "BiomeFoliageColorMixin",
     "ArmorFeatureRendererMixin",
     "BlockEntityRenderDispatcherMixin",
-    "EntityRenderDispatcherMixin"
+    "EntityRenderDispatcherMixin",
+    "WorldRendererMixin2"
   ],
   "injectors": {
     "defaultRequire": 1
