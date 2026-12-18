@@ -115,7 +115,15 @@
     "GuiRendererMixin",
     "HudRenderPhaseMixin",
     "DownloadingTerrainScreenMixin",
-    "GlyphMixin"
+    "GlyphMixin",
+    "SignBlockEntityRendererMixin",
+    "WorldBorderRenderingMixin",
+    "DebugHudMixin",
+    "BiomeFoliageColorMixin",
+    "ArmorFeatureRendererMixin",
+    "BlockEntityRenderDispatcherMixin",
+    "EntityRenderDispatcherMixin",
+    "WorldRendererMixin2"
   ],
   "injectors": {
     "defaultRequire": 1

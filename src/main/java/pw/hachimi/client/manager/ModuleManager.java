@@ -99,6 +99,7 @@ import pw.hachimi.client.module.exploit.TridentTweaks;
 import pw.hachimi.client.module.exploit.XCarry;
 import pw.hachimi.client.module.hud.RenderModule;
 import pw.hachimi.client.module.misc.AdaptiveFPS;
+import pw.hachimi.client.module.misc.AntiPortal;
 import pw.hachimi.client.module.misc.AntiAFK;
 import pw.hachimi.client.module.misc.AntiSpam;
 import pw.hachimi.client.module.misc.AnvilRename;
@@ -123,6 +124,7 @@ import pw.hachimi.client.module.misc.Timer;
 import pw.hachimi.client.module.misc.Tooltips;
 import pw.hachimi.client.module.misc.TrueDurability;
 import pw.hachimi.client.module.movement.AntiLevitation;
+import pw.hachimi.client.module.movement.BoatFly;
 import pw.hachimi.client.module.movement.AutoWalk;
 import pw.hachimi.client.module.movement.Avoid;
 import pw.hachimi.client.module.movement.ElytraAcclerate;
@@ -165,6 +167,8 @@ import pw.hachimi.client.module.player.FreeLook;
 import pw.hachimi.client.module.player.Freecam;
 import pw.hachimi.client.module.player.GhostHand;
 import pw.hachimi.client.module.player.InventoryManager;
+import pw.hachimi.client.module.player.InventoryTweaks;
+import pw.hachimi.client.module.player.Nuker;
 import pw.hachimi.client.module.player.MultiTask2;
 import pw.hachimi.client.module.player.NoInteract;
 import pw.hachimi.client.module.player.NoRotate;
@@ -197,6 +201,7 @@ import pw.hachimi.client.module.render.PhantomView;
 import pw.hachimi.client.module.render.PhaseESP;
 import pw.hachimi.client.module.render.PlaceEcho;
 import pw.hachimi.client.module.render.PopChams;
+import pw.hachimi.client.module.render.PredictPath;
 import pw.hachimi.client.module.render.Search;
 import pw.hachimi.client.module.render.Shaders;
 import pw.hachimi.client.module.render.Skybox;
@@ -285,6 +290,7 @@ public final class ModuleManager {
          new Phase(),
          new Reach(),
          new AntiAFK(),
+         new AntiPortal(),
          new SpinBot(),
          new AntiSpam(),
          new AnvilRename(),
@@ -296,6 +302,8 @@ public final class ModuleManager {
          new BetterChat(),
          new GhostHand(),
          new InventoryManager(),
+         new InventoryTweaks(),
+         new Nuker(),
          new ChatNotifier(),
          new ChestStealer(),
          new TweakMarco(),
@@ -364,6 +372,7 @@ public final class ModuleManager {
          new PlaceEcho(),
          new TargetESP(),
          new PopChams(),
+         new PredictPath(),
          new Search(),
           new Shaders(),
          new Skybox(),
@@ -384,6 +393,7 @@ public final class ModuleManager {
          new AutoTool(),
          new AntiKick(),
          new Avoid(),
+         new BoatFly(),
          new FastPlace(),
          new MultiTask2(),
          new NoGlitch(),
