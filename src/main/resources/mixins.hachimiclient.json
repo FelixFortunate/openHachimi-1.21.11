@@ -116,7 +116,6 @@
     "HudRenderPhaseMixin",
     "DownloadingTerrainScreenMixin",
     "GlyphMixin",
-    "BiomeEffectsMixin",
     "SignBlockEntityRendererMixin",
     "WorldBorderRenderingMixin",
     "DebugHudMixin",
